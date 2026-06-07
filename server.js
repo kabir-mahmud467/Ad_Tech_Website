@@ -91,6 +91,20 @@ app.use((req,res,next)=>{
   res.locals.user = req.user;
   res.locals.success = req.flash('success');
   res.locals.error = req.flash('error');
+  res.locals.formatBDT = (amount = 0) => {
+    const value = Number(amount) || 0;
+    return new Intl.NumberFormat('bn-BD', {
+      style: 'currency',
+      currency: 'BDT',
+      maximumFractionDigits: 0
+    }).format(value);
+  };
+  res.locals.roleLabel = (role = '') => ({
+    admin: 'অ্যাডমিন',
+    teacher: 'ইন্সট্রাক্টর',
+    student: 'শিক্ষার্থী'
+  }[role] || role);
+  res.locals.statusLabel = (approved) => approved ? 'সক্রিয়' : 'অপেক্ষমাণ';
   next();
 });
 

@@ -1,37 +1,37 @@
 <%- include('../partials/header.ejs') %>
 
   <div class="form" style="max-width:600px;margin:40px auto">
-    <h1 style="text-align:center;color:#0066cc">Edit User</h1>
+    <h1 style="text-align:center;color:#0066cc">ইউজার সম্পাদনা</h1>
     
     <form method="post" action="/admin/users/<%= user._id %>">
-      <label>Full Name</label>
+      <label>পূর্ণ নাম</label>
       <input name="name" value="<%= user.name %>" required>
       
-      <label>Email</label>
+      <label>ইমেইল</label>
       <input name="email" type="email" value="<%= user.email %>" required>
       
-      <label>Phone</label>
-      <input name="phone" value="<%= user.phone || '' %>" placeholder="Optional">
+      <label>ফোন</label>
+      <input name="phone" value="<%= user.phone || '' %>" placeholder="ঐচ্ছিক">
       
-      <label>Address</label>
-      <textarea name="address" placeholder="Optional"><%= user.address || '' %></textarea>
+      <label>ঠিকানা</label>
+      <textarea name="address" placeholder="ঐচ্ছিক"><%= user.address || '' %></textarea>
       
-      <label>Role</label>
+      <label>রোল</label>
       <select name="role" required>
-        <option value="student" <%= user.role==='student'?'selected':'' %>>Student</option>
-        <option value="teacher" <%= user.role==='teacher'?'selected':'' %>>Teacher</option>
-        <option value="admin" <%= user.role==='admin'?'selected':'' %>>Admin</option>
+        <option value="student" <%= user.role==='student'?'selected':'' %>>শিক্ষার্থী</option>
+        <option value="teacher" <%= user.role==='teacher'?'selected':'' %>>ইন্সট্রাক্টর</option>
+        <option value="admin" <%= user.role==='admin'?'selected':'' %>>অ্যাডমিন</option>
       </select>
       
-      <label>
+      <label class="checkbox-row">
         <input type="checkbox" name="approved" value="true" <%= user.approved?'checked':'' %> />
-        Approved / Active
+        অনুমোদিত / সক্রিয়
       </label>
       
-      <button type="submit" class="btn" style="width:100%">Save Changes</button>
+      <button type="submit" class="btn" style="width:100%">পরিবর্তন সংরক্ষণ করুন</button>
     </form>
     
-    <p style="text-align:center;margin-top:20px"><a href="/admin/users" class="muted">← Back to users</a></p>
+    <p style="text-align:center;margin-top:20px"><a href="/admin/users" class="muted">ইউজার তালিকায় ফিরুন</a></p>
   </div>
 
 <%- include('../partials/footer.ejs') %>

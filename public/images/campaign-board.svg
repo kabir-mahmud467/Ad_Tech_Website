@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Campaign performance board</title>
+  <desc id="desc">Campaign metrics, audience targeting, and performance visualization.</desc>
+  <rect width="900" height="560" rx="34" fill="#0066cc"/>
+  <path d="M0 420c154-80 290-28 430-82 138-54 248-190 470-120v342H0z" fill="#00d9ff" opacity=".32"/>
+  <rect x="72" y="74" width="756" height="410" rx="30" fill="#fff" opacity=".95"/>
+  <rect x="110" y="116" width="210" height="92" rx="22" fill="#e6f0ff"/>
+  <rect x="352" y="116" width="210" height="92" rx="22" fill="#e6f0ff"/>
+  <rect x="594" y="116" width="210" height="92" rx="22" fill="#e6f0ff"/>
+  <circle cx="156" cy="162" r="24" fill="#0066cc"/>
+  <circle cx="398" cy="162" r="24" fill="#00b894"/>
+  <circle cx="640" cy="162" r="24" fill="#ff6b6b"/>
+  <rect x="110" y="252" width="346" height="206" rx="24" fill="#f8f9fa" stroke="#e0e0e0"/>
+  <path d="M142 402c58-82 112-44 160-88 34-30 62-64 118-34" fill="none" stroke="#0066cc" stroke-width="16" stroke-linecap="round"/>
+  <rect x="500" y="252" width="304" height="206" rx="24" fill="#f8f9fa" stroke="#e0e0e0"/>
+  <circle cx="652" cy="355" r="74" fill="none" stroke="#e0e0e0" stroke-width="26"/>
+  <path d="M652 281a74 74 0 0 1 71 95" fill="none" stroke="#00b894" stroke-width="26" stroke-linecap="round"/>
+  <path d="M723 376a74 74 0 0 1-103 48" fill="none" stroke="#00d9ff" stroke-width="26" stroke-linecap="round"/>
+</svg>

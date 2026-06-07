@@ -1,18 +1,23 @@
 <%- include('../partials/header.ejs') %>
 
-  <h1 style="color:#0066cc">👥 User Management</h1>
-  <p><a href="/admin" class="btn">← Back to Admin</a></p>
+  <section class="dashboard-head">
+    <div>
+      <span class="eyebrow">অ্যাডমিন</span>
+      <h1>ইউজার ম্যানেজমেন্ট</h1>
+    </div>
+    <a href="/admin" class="btn">অ্যাডমিনে ফিরুন</a>
+  </section>
 
   <div style="overflow-x:auto;margin:20px 0">
     <table class="table">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
-          <th>Actions</th>
+          <th>আইডি</th>
+          <th>নাম</th>
+          <th>ইমেইল</th>
+          <th>রোল</th>
+          <th>স্ট্যাটাস</th>
+          <th>অ্যাকশন</th>
         </tr>
       </thead>
       <tbody>
@@ -21,12 +26,12 @@
             <td><code style="background:#f0f0f0;padding:4px;border-radius:4px"><%= u.userId || u._id.toString().slice(-8) %></code></td>
             <td><strong><%= u.name %></strong></td>
             <td><span class="muted"><%= u.email %></span></td>
-            <td><span style="background:<%= u.role==='admin'?'#ffe6e6':u.role==='teacher'?'#e6f2ff':'#e6ffe6' %>;padding:4px 8px;border-radius:6px;font-size:0.85rem"><%= u.role %></span></td>
-            <td><span style="color:<%= u.approved?'#00b894':'#ff6b6b' %>;font-weight:600"><%= u.approved?'Active':'Inactive' %></span></td>
+            <td><span style="background:<%= u.role==='admin'?'#ffe6e6':u.role==='teacher'?'#e6f2ff':'#e6ffe6' %>;padding:4px 8px;border-radius:6px;font-size:0.85rem"><%= roleLabel(u.role) %></span></td>
+            <td><span style="color:<%= u.approved?'#00b894':'#ff6b6b' %>;font-weight:700"><%= statusLabel(u.approved) %></span></td>
             <td>
-              <a href="/admin/users/<%= u._id %>/edit" class="btn small">Edit</a>
-              <form method="post" action="/admin/users/<%= u._id %>/delete" style="display:inline" onsubmit="return confirm('Delete this user?')">
-                <button class="btn small" style="background:#ff6b6b">Delete</button>
+              <a href="/admin/users/<%= u._id %>/edit" class="btn small">সম্পাদনা</a>
+              <form method="post" action="/admin/users/<%= u._id %>/delete" style="display:inline" onsubmit="return confirm('এই ইউজার মুছে ফেলবেন?')">
+                <button class="btn small" style="background:#ff6b6b">মুছুন</button>
               </form>
             </td>
           </tr>

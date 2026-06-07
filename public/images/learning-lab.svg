@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Online course workspace</title>
+  <desc id="desc">A learning workspace with video lessons, notes, and campaign planning cards.</desc>
+  <rect width="900" height="560" rx="34" fill="#f8f9fa"/>
+  <rect x="70" y="66" width="760" height="428" rx="30" fill="#fff" stroke="#e0e0e0"/>
+  <rect x="104" y="102" width="326" height="208" rx="24" fill="#0066cc"/>
+  <circle cx="267" cy="206" r="56" fill="#fff" opacity=".18"/>
+  <polygon points="248,172 248,242 310,207" fill="#00d9ff"/>
+  <rect x="468" y="102" width="258" height="28" rx="14" fill="#0066cc"/>
+  <rect x="468" y="154" width="210" height="14" rx="7" fill="#6c757d" opacity=".35"/>
+  <rect x="468" y="184" width="248" height="14" rx="7" fill="#6c757d" opacity=".35"/>
+  <rect x="468" y="230" width="112" height="48" rx="16" fill="#00b894"/>
+  <rect x="596" y="230" width="112" height="48" rx="16" fill="#e6f0ff"/>
+  <rect x="104" y="350" width="190" height="92" rx="20" fill="#e6f0ff"/>
+  <rect x="326" y="350" width="190" height="92" rx="20" fill="#e6f0ff"/>
+  <rect x="548" y="350" width="190" height="92" rx="20" fill="#e6f0ff"/>
+  <circle cx="148" cy="396" r="24" fill="#00d9ff"/>
+  <circle cx="370" cy="396" r="24" fill="#ff6b6b"/>
+  <circle cx="592" cy="396" r="24" fill="#00b894"/>
+</svg>

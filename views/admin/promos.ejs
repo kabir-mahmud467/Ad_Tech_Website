@@ -1,24 +1,29 @@
 <%- include('../partials/header.ejs') %>
 
-  <h1 style="color:#0066cc">🎟️ Promo Code Management</h1>
-  <p><a href="/admin/promos/new" class="btn">+ Create New Promo</a></p>
+  <section class="dashboard-head">
+    <div>
+      <span class="eyebrow">অ্যাডমিন</span>
+      <h1>প্রোমো কোড ম্যানেজমেন্ট</h1>
+    </div>
+    <a href="/admin/promos/new" class="btn">নতুন প্রোমো তৈরি</a>
+  </section>
 
   <% if (promos.length === 0) { %>
-    <div class="admin-section" style="text-align:center">
-      <p class="muted">No promo codes yet. Create one to offer discounts to students.</p>
+    <div class="empty-state">
+      <p class="muted">এখনও কোনো প্রোমো কোড নেই। শিক্ষার্থীদের ডিসকাউন্ট দিতে একটি কোড তৈরি করুন।</p>
     </div>
   <% } else { %>
     <div style="overflow-x:auto;margin:20px 0">
       <table class="table">
         <thead>
           <tr>
-            <th>Code</th>
-            <th>Discount</th>
-            <th>Max Uses</th>
-            <th>Used</th>
-            <th>Status</th>
-            <th>Expires</th>
-            <th>Actions</th>
+            <th>কোড</th>
+            <th>ডিসকাউন্ট</th>
+            <th>সর্বোচ্চ ব্যবহার</th>
+            <th>ব্যবহৃত</th>
+            <th>স্ট্যাটাস</th>
+            <th>মেয়াদ</th>
+            <th>অ্যাকশন</th>
           </tr>
         </thead>
         <tbody>
@@ -28,12 +33,12 @@
               <td><span style="color:#0066cc;font-weight:700"><%= p.discount %>%</span></td>
               <td><%= p.maxUses === -1 ? '∞' : p.maxUses %></td>
               <td><%= p.usedCount %></td>
-              <td><span style="color:<%= p.active?'#00b894':'#ff6b6b' %>;font-weight:600"><%= p.active?'Active':'Inactive' %></span></td>
-              <td><span class="muted"><%= p.expiresAt ? new Date(p.expiresAt).toLocaleDateString() : 'Never' %></span></td>
+              <td><span style="color:<%= p.active?'#00b894':'#ff6b6b' %>;font-weight:700"><%= p.active?'সক্রিয়':'নিষ্ক্রিয়' %></span></td>
+              <td><span class="muted"><%= p.expiresAt ? new Date(p.expiresAt).toLocaleDateString('bn-BD') : 'কখনও নয়' %></span></td>
               <td>
-                <a href="/admin/promos/<%= p._id %>/edit" class="btn small">Edit</a>
-                <form method="post" action="/admin/promos/<%= p._id %>/delete" style="display:inline" onsubmit="return confirm('Delete this promo?')">
-                  <button class="btn small" style="background:#ff6b6b">Delete</button>
+                <a href="/admin/promos/<%= p._id %>/edit" class="btn small">সম্পাদনা</a>
+                <form method="post" action="/admin/promos/<%= p._id %>/delete" style="display:inline" onsubmit="return confirm('এই প্রোমো মুছে ফেলবেন?')">
+                  <button class="btn small" style="background:#ff6b6b">মুছুন</button>
                 </form>
               </td>
             </tr>

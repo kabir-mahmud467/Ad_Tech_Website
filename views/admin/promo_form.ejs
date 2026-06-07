@@ -1,30 +1,30 @@
 <%- include('../partials/header.ejs') %>
 
   <div class="form" style="max-width:600px;margin:40px auto">
-    <h1 style="text-align:center;color:#0066cc"><%= promo._id ? 'Edit' : 'Create' %> Promo Code</h1>
+    <h1 style="text-align:center;color:#0066cc"><%= promo._id ? 'প্রোমো কোড সম্পাদনা' : 'প্রোমো কোড তৈরি' %></h1>
     
     <form method="post" action="<%= promo._id ? '/admin/promos/' + promo._id : '/admin/promos' %>">
-      <label>Promo Code (e.g., SUMMER50)</label>
-      <input name="code" value="<%= promo.code || '' %>" placeholder="PROMO2024" required style="text-transform:uppercase">
+      <label>প্রোমো কোড (যেমন: BANGLA50)</label>
+      <input name="code" value="<%= promo.code || '' %>" placeholder="BANGLA2026" required style="text-transform:uppercase">
       
-      <label>Discount Percentage (0-100)</label>
+      <label>ডিসকাউন্ট শতাংশ (0-100)</label>
       <input name="discount" type="number" min="0" max="100" value="<%= promo.discount || 10 %>" required>
       
-      <label>Maximum Uses (-1 for unlimited)</label>
+      <label>সর্বোচ্চ ব্যবহার (-1 দিলে আনলিমিটেড)</label>
       <input name="maxUses" type="number" value="<%= promo.maxUses || 100 %>" required>
       
-      <label>Expiration Date (Optional)</label>
+      <label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label>
       <input name="expiresAt" type="date" value="<%= promo.expiresAt ? promo.expiresAt.toISOString().slice(0,10) : '' %>">
       
-      <label>
+      <label class="checkbox-row">
         <input type="checkbox" name="active" value="true" <%= promo.active!==false?'checked':'' %> />
-        Active
+        সক্রিয়
       </label>
       
-      <button type="submit" class="btn" style="width:100%"><%= promo._id ? 'Update Promo' : 'Create Promo' %></button>
+      <button type="submit" class="btn" style="width:100%"><%= promo._id ? 'প্রোমো আপডেট করুন' : 'প্রোমো তৈরি করুন' %></button>
     </form>
     
-    <p style="text-align:center;margin-top:20px"><a href="/admin/promos" class="muted">← Back to promos</a></p>
+    <p style="text-align:center;margin-top:20px"><a href="/admin/promos" class="muted">প্রোমো তালিকায় ফিরুন</a></p>
   </div>
 
 <%- include('../partials/footer.ejs') %>

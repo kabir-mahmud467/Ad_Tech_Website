@@ -44,11 +44,11 @@ router.post('/users/:id', async (req,res)=>{
   try{
     const {name,email,phone,address,role,approved} = req.body;
     await User.findByIdAndUpdate(req.params.id, {name,email,phone,address,role,approved:approved==='true'});
-    req.flash('success','User updated successfully');
+    req.flash('success','ইউজার সফলভাবে আপডেট হয়েছে');
     res.redirect('/admin/users');
   }catch(e){
     console.error(e);
-    req.flash('error','Failed to update user');
+    req.flash('error','ইউজার আপডেট করা যায়নি');
     res.redirect('/admin/users');
   }
 });
@@ -56,10 +56,10 @@ router.post('/users/:id', async (req,res)=>{
 router.post('/users/:id/delete', async (req,res)=>{
   try{
     await User.findByIdAndDelete(req.params.id);
-    req.flash('success','User deleted');
+    req.flash('success','ইউজার মুছে ফেলা হয়েছে');
     res.redirect('/admin/users');
   }catch(e){
-    req.flash('error','Failed to delete user');
+    req.flash('error','ইউজার মুছে ফেলা যায়নি');
     res.redirect('/admin/users');
   }
 });
@@ -72,17 +72,17 @@ router.post('/teachers', async (req,res)=>{
     const {name,email,password} = req.body;
     const existing = await User.findOne({email});
     if(existing){ 
-      req.flash('error','Email already registered'); 
+      req.flash('error','এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে'); 
       return res.redirect('/admin/teachers/new'); 
     }
     const hash = await bcrypt.hash(password||'Teacher@123', 10);
     const teacher = new User({name,email,password:hash,role:'teacher',approved:true});
     await teacher.save();
-    req.flash('success','Teacher added successfully');
+    req.flash('success','ইন্সট্রাক্টর সফলভাবে যোগ হয়েছে');
     res.redirect('/admin/users');
   }catch(e){
     console.error(e);
-    req.flash('error','Failed to add teacher');
+    req.flash('error','ইন্সট্রাক্টর যোগ করা যায়নি');
     res.redirect('/admin/teachers/new');
   }
 });
@@ -111,11 +111,11 @@ router.post('/payment/approve/:paymentId', async (req,res)=>{
       course.students.push(p.student);
       await course.save();
     }
-    req.flash('success','Payment approved! Student ID: ' + (student.userId));
+    req.flash('success','পেমেন্ট অনুমোদিত হয়েছে। শিক্ষার্থী আইডি: ' + (student.userId));
     res.redirect('/admin');
   }catch(e){
     console.error(e);
-    req.flash('error','Failed to approve payment');
+    req.flash('error','পেমেন্ট অনুমোদন করা যায়নি');
     res.redirect('/admin');
   }
 });
@@ -139,11 +139,11 @@ router.post('/promos', async (req,res)=>{
     const {code,discount,maxUses,active,expiresAt} = req.body;
     const promo = new Promo({code:code.toUpperCase(),discount,maxUses:maxUses||1000,active:active==='true',expiresAt:expiresAt||null});
     await promo.save();
-    req.flash('success','Promo code created: ' + code);
+    req.flash('success','প্রোমো কোড তৈরি হয়েছে: ' + code);
     res.redirect('/admin/promos');
   }catch(e){
     console.error(e);
-    req.flash('error','Failed to create promo: ' + e.message);
+    req.flash('error','প্রোমো তৈরি করা যায়নি: ' + e.message);
     res.redirect('/admin/promos/new');
   }
 });
@@ -152,11 +152,11 @@ router.post('/promos/:id', async (req,res)=>{
   try{
     const {code,discount,maxUses,active,expiresAt} = req.body;
     await Promo.findByIdAndUpdate(req.params.id, {code:code.toUpperCase(),discount,maxUses,active:active==='true',expiresAt:expiresAt||null});
-    req.flash('success','Promo updated');
+    req.flash('success','প্রোমো আপডেট হয়েছে');
     res.redirect('/admin/promos');
   }catch(e){
     console.error(e);
-    req.flash('error','Failed to update promo');
+    req.flash('error','প্রোমো আপডেট করা যায়নি');
     res.redirect('/admin/promos');
   }
 });
@@ -164,10 +164,10 @@ router.post('/promos/:id', async (req,res)=>{
 router.post('/promos/:id/delete', async (req,res)=>{
   try{
     await Promo.findByIdAndDelete(req.params.id);
-    req.flash('success','Promo deleted');
+    req.flash('success','প্রোমো মুছে ফেলা হয়েছে');
     res.redirect('/admin/promos');
   }catch(e){
-    req.flash('error','Failed to delete promo');
+    req.flash('error','প্রোমো মুছে ফেলা যায়নি');
     res.redirect('/admin/promos');
   }
 });
@@ -183,7 +183,7 @@ router.post('/settings', async (req,res)=>{
   let s = await Setting.findOne({key:'bkash_number'});
   if(!s){ s = new Setting({key:'bkash_number', value: bkash_number}); } else { s.value = bkash_number; }
   await s.save();
-  req.flash('success','Settings updated');
+  req.flash('success','সেটিংস আপডেট হয়েছে');
   res.redirect('/admin/settings');
 });
 
@@ -199,4 +199,3 @@ router.get('/csp-reports/:id', async (req,res)=>{
 });
 
 module.exports = router;
-

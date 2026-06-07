@@ -1,44 +1,49 @@
 <%- include('../partials/header.ejs') %>
 
-  <h1 style="color:#0066cc;margin-bottom:30px">🎛️ Admin Dashboard</h1>
+  <section class="dashboard-head">
+    <div>
+      <span class="eyebrow">অ্যাডমিন</span>
+      <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
+    </div>
+  </section>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:30px">
+  <div class="stats-grid">
     <div class="admin-section" style="border-left:4px solid #00d9ff">
       <div style="font-size:2rem;font-weight:800;color:#00d9ff"><%= users.length %></div>
-      <p style="margin:4px 0 0 0;font-size:0.9rem">Total Users</p>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">মোট ইউজার</p>
     </div>
     <div class="admin-section" style="border-left:4px solid #ff6b6b">
       <div style="font-size:2rem;font-weight:800;color:#ff6b6b"><%= users.filter(u=>u.role==='teacher').length %></div>
-      <p style="margin:4px 0 0 0;font-size:0.9rem">Teachers</p>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">ইন্সট্রাক্টর</p>
     </div>
     <div class="admin-section" style="border-left:4px solid #00b894">
       <div style="font-size:2rem;font-weight:800;color:#00b894"><%= courses.length %></div>
-      <p style="margin:4px 0 0 0;font-size:0.9rem">Total Courses</p>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">মোট কোর্স</p>
     </div>
     <div class="admin-section" style="border-left:4px solid #ffc107">
       <div style="font-size:2rem;font-weight:800;color:#ffc107"><%= payments.filter(p=>!p.approved).length %></div>
-      <p style="margin:4px 0 0 0;font-size:0.9rem">Pending Payments</p>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">অপেক্ষমাণ পেমেন্ট</p>
     </div>
     <div class="admin-section" style="border-left:4px solid #7c3aed">
       <div style="font-size:2rem;font-weight:800;color:#7c3aed"><%= promos.length %></div>
-      <p style="margin:4px 0 0 0;font-size:0.9rem">Promo Codes</p>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">প্রোমো কোড</p>
     </div>
   </div>
 
   <div class="admin-section">
-    <h2>⏳ Pending User Approvals</h2>
+    <h2>অপেক্ষমাণ ইউজার অনুমোদন</h2>
     <% if (users.filter(u=>!u.approved).length === 0) { %>
-      <p class="muted">No pending users</p>
+      <p class="muted">কোনো অপেক্ষমাণ ইউজার নেই</p>
     <% } else { %>
       <ul class="admin-list">
         <% users.filter(u=>!u.approved).forEach(function(u){ %>
           <li>
             <div>
               <strong><%= u.name %></strong><br/>
-              <span class="muted"><%= u.email %> • <span style="text-transform:capitalize"><%= u.role %></span></span>
+              <span class="muted"><%= u.email %> • <%= roleLabel(u.role) %></span>
             </div>
             <form method="post" action="/admin/approve/<%= u._id %>" style="margin:0">
-              <button class="btn small">Approve</button>
+              <button class="btn small">অনুমোদন করুন</button>
             </form>
           </li>
         <% }) %>
@@ -47,19 +52,19 @@
   </div>
 
   <div class="admin-section">
-    <h2>💳 Pending Payment Approvals</h2>
+    <h2>অপেক্ষমাণ পেমেন্ট</h2>
     <% if (payments.filter(p=>!p.approved).length === 0) { %>
-      <p class="muted">No pending payments</p>
+      <p class="muted">কোনো অপেক্ষমাণ পেমেন্ট নেই</p>
     <% } else { %>
       <ul class="admin-list">
         <% payments.filter(p=>!p.approved).forEach(function(p){ %>
           <li>
             <div>
-              <strong><%= p.student ? p.student.email : 'Unknown' %></strong><br/>
-              <span class="muted">Course: <%= p.course ? p.course.title : 'N/A' %> • Txn: <%= p.transactionNumber %></span>
+              <strong><%= p.student ? p.student.email : 'অজানা' %></strong><br/>
+              <span class="muted">কোর্স: <%= p.course ? p.course.title : 'প্রযোজ্য নয়' %> • Txn: <%= p.transactionId || p.transactionNumber %> • <%= formatBDT(p.discountedAmount || p.amount) %></span>
             </div>
             <form method="post" action="/admin/payment/approve/<%= p._id %>" style="margin:0">
-              <button class="btn small" style="background:#00b894">Approve Payment</button>
+              <button class="btn small" style="background:#00b894">পেমেন্ট অনুমোদন</button>
             </form>
           </li>
         <% }) %>
@@ -67,12 +72,12 @@
     <% } %>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:30px 0">
-    <a href="/admin/users" class="btn" style="text-align:center;padding:16px">👥 Manage Users</a>
-    <a href="/admin/teachers/new" class="btn" style="text-align:center;padding:16px">👨‍🏫 Add Teacher</a>
-    <a href="/admin/promos" class="btn" style="text-align:center;padding:16px">🎟️ Promo Codes</a>
-    <a href="/admin/settings" class="btn btn-secondary" style="text-align:center;padding:16px">⚙️ Settings</a>
-    <a href="/admin/csp-reports" class="btn btn-secondary" style="text-align:center;padding:16px">🔒 CSP Reports</a>
+  <div class="admin-actions">
+    <a href="/admin/users" class="btn">ইউজার ম্যানেজ</a>
+    <a href="/admin/teachers/new" class="btn">ইন্সট্রাক্টর যোগ করুন</a>
+    <a href="/admin/promos" class="btn">প্রোমো কোড</a>
+    <a href="/admin/settings" class="btn btn-secondary">সেটিংস</a>
+    <a href="/admin/csp-reports" class="btn btn-secondary">CSP রিপোর্ট</a>
   </div>
 
 <%- include('../partials/footer.ejs') %>

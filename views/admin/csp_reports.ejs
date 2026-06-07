@@ -1,30 +1,30 @@
 <%- include('../partials/header.ejs') %>
 
-  <h1 style="color:#0066cc">🔒 CSP Security Reports</h1>
-  <p class="muted">Monitoring Content Security Policy violations</p>
+  <h1 style="color:#0066cc">CSP সিকিউরিটি রিপোর্ট</h1>
+  <p class="muted">Content Security Policy ভায়োলেশন মনিটরিং</p>
 
   <% if (reports.length === 0) { %>
     <div class="admin-section" style="text-align:center">
-      <p>No CSP violations recorded yet.</p>
+      <p>এখনও কোনো CSP ভায়োলেশন রেকর্ড হয়নি।</p>
     </div>
   <% } else { %>
     <div style="overflow-x:auto">
       <table class="table">
         <thead>
           <tr>
-            <th>Time</th>
-            <th>IP Address</th>
+            <th>সময়</th>
+            <th>IP ঠিকানা</th>
             <th>User Agent</th>
-            <th>Action</th>
+            <th>অ্যাকশন</th>
           </tr>
         </thead>
         <tbody>
           <% reports.forEach(function(r){ %>
             <tr>
-              <td><%= new Date(r.createdAt).toLocaleString() %></td>
+              <td><%= new Date(r.createdAt).toLocaleString('bn-BD') %></td>
               <td><code style="background:#f0f0f0;padding:4px;border-radius:4px"><%= r.ip || 'N/A' %></code></td>
               <td><span class="muted" style="font-size:0.9rem"><%= (r.userAgent || '').substring(0,60) %>...</span></td>
-              <td><a href="/admin/csp-reports/<%= r._id %>" class="btn small">Details</a></td>
+              <td><a href="/admin/csp-reports/<%= r._id %>" class="btn small">বিস্তারিত</a></td>
             </tr>
           <% }) %>
         </tbody>

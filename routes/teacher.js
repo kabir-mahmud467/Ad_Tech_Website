@@ -20,7 +20,7 @@ router.post('/courses', async (req,res)=>{
   const {title,description,price,videoUrl,available} = req.body;
   const course = new Course({title, description: sanitizeHtml(description), price: parseFloat(price)||0, videoUrl, available: available=='on', teacher: req.user._id});
   await course.save();
-  req.flash('success','Course created');
+  req.flash('success','কোর্স তৈরি হয়েছে');
   res.redirect('/teacher/courses');
 });
 
@@ -40,7 +40,7 @@ router.put('/courses/:id', async (req,res)=>{
   course.available = available=='on';
   // Price cannot be edited by teacher
   await course.save();
-  req.flash('success','Course updated');
+  req.flash('success','কোর্স আপডেট হয়েছে');
   res.redirect('/teacher/courses');
 });
 

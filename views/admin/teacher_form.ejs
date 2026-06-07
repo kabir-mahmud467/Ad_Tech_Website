@@ -1,22 +1,22 @@
 <%- include('../partials/header.ejs') %>
 
   <div class="form" style="max-width:500px;margin:40px auto">
-    <h1 style="text-align:center;color:#0066cc">Add New Teacher</h1>
+    <h1 style="text-align:center;color:#0066cc">নতুন ইন্সট্রাক্টর যোগ করুন</h1>
     
     <form method="post" action="/admin/teachers">
-      <label>Teacher Name</label>
-      <input name="name" placeholder="e.g., John Smith" required>
+      <label>ইন্সট্রাক্টরের নাম</label>
+      <input name="name" placeholder="যেমন: Rahim Ahmed" required>
       
-      <label>Email Address</label>
+      <label>ইমেইল ঠিকানা</label>
       <input name="email" type="email" placeholder="teacher@example.com" required>
       
-      <label>Default Password (Optional)</label>
-      <input name="password" type="text" placeholder="Leave empty for: Teacher@123" value="">
+      <label>ডিফল্ট পাসওয়ার্ড (ঐচ্ছিক)</label>
+      <input name="password" type="text" placeholder="খালি রাখলে: Teacher@123" value="">
       
-      <button type="submit" class="btn" style="width:100%">Add Teacher</button>
+      <button type="submit" class="btn" style="width:100%">ইন্সট্রাক্টর যোগ করুন</button>
     </form>
     
-    <p style="text-align:center;margin-top:20px"><a href="/admin/users" class="muted">← Back to users</a></p>
+    <p style="text-align:center;margin-top:20px"><a href="/admin/users" class="muted">ইউজার তালিকায় ফিরুন</a></p>
   </div>
 
 <%- include('../partials/footer.ejs') %>

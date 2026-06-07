@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>AdTech</title>
+    <title>AdTech বাংলা</title>
     <link rel="stylesheet" href="/css/style.css">
   </head>
   <body>
     <header class="site-header">
       <div class="container">
-        <a href="/" class="brand">AdTech</a>
+        <a href="/" class="brand">AdTech বাংলা</a>
         <nav>
-          <a href="/">Home</a>
-          <a href="/courses">Courses</a>
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
+          <a href="/">হোম</a>
+          <a href="/courses">কোর্স</a>
+          <a href="/about">আমাদের সম্পর্কে</a>
+          <a href="/contact">যোগাযোগ</a>
           <% if(!currentUser){ %>
-            <a href="/auth/signin">Sign In</a>
-            <a href="/auth/signup">Sign Up</a>
+            <a href="/auth/signin">সাইন ইন</a>
+            <a href="/auth/signup">রেজিস্ট্রেশন</a>
           <% } else { %>
-            <span>Hi <%= currentUser.name %></span>
+            <span>স্বাগতম <%= currentUser.name %></span>
             <% if(currentUser.role==='admin'){ %>
-              <a href="/admin">Admin</a>
+              <a href="/admin">অ্যাডমিন</a>
             <% } %>
-            <a href="/auth/signout">Sign Out</a>
+            <a href="/auth/signout">সাইন আউট</a>
           <% } %>
         </nav>
       </div>
@@ -37,6 +37,6 @@
       <% } %>
       <%- body %>
     </main>
-    <footer class="site-footer">&copy; <%= new Date().getFullYear() %> AdTech</footer>
+    <footer class="site-footer">&copy; <%= new Date().getFullYear() %> AdTech বাংলা</footer>
   </body>
 </html>

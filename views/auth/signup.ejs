@@ -1,17 +1,24 @@
 <%- include('../partials/header.ejs') %>
 
-  <div class="form" style="max-width:400px;margin:40px auto">
-    <h1 style="text-align:center;color:#0066cc">Create Student Account</h1>
-    <form action="/auth/signup" method="post">
-      <label>Full Name</label>
-      <input name="name" placeholder="John Doe" required>
-      <label>Email Address</label>
-      <input name="email" type="email" placeholder="your@email.com" required>
-      <label>Password</label>
-      <input name="password" type="password" placeholder="••••••••" required>
-      <button type="submit" class="btn" style="width:100%">Create Account</button>
-      <p style="text-align:center;margin-top:16px">Already have an account? <a href="/auth/signin" style="color:#0066cc;text-decoration:none;font-weight:600">Sign In</a></p>
-    </form>
+  <div class="auth-shell">
+    <div class="auth-visual">
+      <img src="/images/learning-lab.svg" alt="অনলাইন লার্নিং ওয়ার্কস্পেস">
+      <h2>বাংলায় ডিজিটাল মার্কেটিং শেখা শুরু করুন</h2>
+      <p>রেজিস্ট্রেশন করলে কোর্সে ভর্তি, বিকাশ পেমেন্ট সাবমিশন এবং শিক্ষার্থী ড্যাশবোর্ড ব্যবহার করতে পারবেন।</p>
+    </div>
+    <div class="form">
+      <h1 style="text-align:center;color:#0066cc">শিক্ষার্থী অ্যাকাউন্ট তৈরি করুন</h1>
+      <form action="/auth/signup" method="post">
+        <label>পূর্ণ নাম</label>
+        <input name="name" placeholder="আপনার নাম" required>
+        <label>ইমেইল ঠিকানা</label>
+        <input name="email" type="email" placeholder="your@email.com" required>
+        <label>পাসওয়ার্ড</label>
+        <input name="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর" required>
+        <button type="submit" class="btn" style="width:100%">অ্যাকাউন্ট তৈরি করুন</button>
+        <p style="text-align:center;margin-top:16px">আগেই অ্যাকাউন্ট আছে? <a href="/auth/signin" style="color:#0066cc;text-decoration:none;font-weight:700">সাইন ইন করুন</a></p>
+      </form>
+    </div>
   </div>
 
 <%- include('../partials/footer.ejs') %>

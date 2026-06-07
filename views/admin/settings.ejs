@@ -1,19 +1,19 @@
 <%- include('../partials/header.ejs') %>
 
-  <h1 style="color:#0066cc;margin-bottom:20px">⚙️ Settings</h1>
+  <h1 style="color:#0066cc;margin-bottom:20px">সেটিংস</h1>
 
   <div class="form">
     <form method="post" action="/admin/settings">
-      <label>💳 BKASH Personal Send Number</label>
+      <label>বিকাশ Personal Send Number</label>
       <input name="bkash_number" value="<%= bkash %>" placeholder="01XXXXXXXXX" required>
-      <p class="muted" style="font-size:0.9rem">This is the BKASH number students will send payment to.</p>
-      <button type="submit" class="btn">Save Settings</button>
+      <p class="muted" style="font-size:0.9rem">শিক্ষার্থীরা এই নম্বরে পেমেন্ট পাঠাবে।</p>
+      <button type="submit" class="btn">সেটিংস সংরক্ষণ করুন</button>
     </form>
   </div>
 
   <div class="admin-section" style="margin-top:30px">
-    <h2>Current Configuration</h2>
-    <p><strong>BKASH Number:</strong> <span class="bkash"><%= bkash %></span></p>
+    <h2>বর্তমান কনফিগারেশন</h2>
+    <p><strong>বিকাশ নম্বর:</strong> <span class="bkash"><%= bkash %></span></p>
   </div>
 
 <%- include('../partials/footer.ejs') %>

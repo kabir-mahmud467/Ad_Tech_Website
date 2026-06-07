@@ -3,38 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title><%= (typeof title !== 'undefined' && title) ? title : 'AdTech Courses' %></title>
+  <title><%= (typeof title !== 'undefined' && title) ? title : 'AdTech বাংলা কোর্স' %></title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <header class="nav">
   <div class="nav-container">
-    <a href="/" class="brand">AdTech</a>
+    <a href="/" class="brand">AdTech বাংলা</a>
     <button class="hamburger" id="hamburger">
       <span></span>
       <span></span>
       <span></span>
     </button>
     <nav class="nav-menu" id="navMenu">
-      <a href="/">Home</a>
-      <a href="/courses">Courses</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
+      <a href="/">হোম</a>
+      <a href="/courses">কোর্স</a>
+      <a href="/about">আমাদের সম্পর্কে</a>
+      <a href="/contact">যোগাযোগ</a>
       <% if (typeof user !== 'undefined' && user) { %>
         <% if (user.role === 'admin') { %>
-          <a href="/admin" style="color: #ff6b6b; font-weight: 700;">Admin</a>
+          <a href="/admin" style="color: #ff6b6b; font-weight: 700;">অ্যাডমিন</a>
         <% } %>
         <% if (user.role === 'teacher') { %>
-          <a href="/teacher/courses" style="color: #00d9ff; font-weight: 700;">My Courses</a>
+          <a href="/teacher/courses" style="color: #00d9ff; font-weight: 700;">আমার কোর্স</a>
         <% } %>
         <% if (user.role === 'student') { %>
-          <a href="/student/dashboard" style="color: #00b894; font-weight: 700;">📚 Dashboard</a>
+          <a href="/student/dashboard" style="color: #00b894; font-weight: 700;">ড্যাশবোর্ড</a>
         <% } %>
-        <span class="muted"><%= user.name %> (ID: <%= user.userId || user._id %>)</span>
-        <a href="/auth/signout">Sign Out</a>
+        <span class="muted"><%= user.name %> (আইডি: <%= user.userId || user._id %>)</span>
+        <a href="/auth/signout">সাইন আউট</a>
       <% } else { %>
-        <a href="/auth/signin">Sign In</a>
-        <a href="/auth/signup">Sign Up</a>
+        <a href="/auth/signin">সাইন ইন</a>
+        <a href="/auth/signup">রেজিস্ট্রেশন</a>
       <% } %>
     </nav>
   </div>
@@ -42,12 +42,12 @@
 <main class="container">
   <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
     <div class="flash flash-success">
-      <strong>✓ Success:</strong> <%= success.join(', ') %>
+      <strong>সফল:</strong> <%= success.join(', ') %>
     </div>
   <% } %>
   <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
     <div class="flash flash-error">
-      <strong>⚠ Error:</strong> <%= error.join(', ') %>
+      <strong>ত্রুটি:</strong> <%= error.join(', ') %>
     </div>
   <% } %>
 <script>

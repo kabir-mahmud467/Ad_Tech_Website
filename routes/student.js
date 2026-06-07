@@ -23,7 +23,7 @@ router.get('/profile', async (req,res)=>{
 router.put('/profile', async (req,res)=>{
   const {phone, address, bio} = req.body;
   await User.findByIdAndUpdate(req.user._id, {phone, address, bio});
-  req.flash('success','Profile updated');
+  req.flash('success','প্রোফাইল আপডেট হয়েছে');
   res.redirect('/student/profile');
 });
 

@@ -1,28 +1,37 @@
 <%- include('../partials/header.ejs') %>
 
-  <h1 style="color:#0066cc">Your Courses</h1>
-  <p><a href="/teacher/courses/new" class="btn">+ Create New Course</a></p>
+  <section class="dashboard-head">
+    <div>
+      <span class="eyebrow">ইন্সট্রাক্টর প্যানেল</span>
+      <h1>আমার কোর্স</h1>
+    </div>
+    <a href="/teacher/courses/new" class="btn">নতুন কোর্স তৈরি করুন</a>
+  </section>
   
   <% if (courses.length === 0) { %>
-    <div class="admin-section" style="text-align:center">
-      <p class="muted">You haven't created any courses yet.</p>
-      <a href="/teacher/courses/new" class="btn">Create Your First Course</a>
+    <div class="empty-state">
+      <h3>এখনও কোনো কোর্স তৈরি হয়নি</h3>
+      <p>আপনার প্রথম বাংলা কোর্স তৈরি করে শিক্ষার্থীদের জন্য প্রকাশ করুন।</p>
+      <a href="/teacher/courses/new" class="btn">প্রথম কোর্স তৈরি করুন</a>
     </div>
   <% } else { %>
     <div class="grid">
-      <% courses.forEach(function(c){ %>
-        <div class="card">
+      <% courses.forEach(function(c, index){ %>
+        <article class="course-card card">
+          <div class="course-visual">
+            <img src="<%= index % 2 === 0 ? '/images/learning-lab.svg' : '/images/campaign-board.svg' %>" alt="<%= c.title %>">
+          </div>
           <h3><%= c.title %></h3>
-          <p class="muted"><%= c.description || 'No description' %></p>
-          <p><strong>Price:</strong> $<%= c.price %></p>
-          <p style="color:#00b894;font-weight:600"><%= c.students ? c.students.length : 0 %> students</p>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <a href="/teacher/courses/<%= c._id %>/edit" class="btn small">Edit</a>
+          <p class="muted"><%= c.description || 'বর্ণনা নেই' %></p>
+          <p class="price"><%= formatBDT(c.price) %></p>
+          <p style="color:#00b894;font-weight:700"><%= c.students ? c.students.length : 0 %> জন শিক্ষার্থী</p>
+          <div class="hero-actions">
+            <a href="/teacher/courses/<%= c._id %>/edit" class="btn small">সম্পাদনা</a>
             <form method="post" action="/teacher/courses/<%= c._id %>?_method=DELETE" style="display:inline">
-              <button class="btn small" style="background:#ff6b6b">Delete</button>
+              <button class="btn small" style="background:#ff6b6b">মুছে ফেলুন</button>
             </form>
           </div>
-        </div>
+        </article>
       <% }) %>
     </div>
   <% } %>

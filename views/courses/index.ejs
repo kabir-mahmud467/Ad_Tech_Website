@@ -1,19 +1,40 @@
 <%- include('../partials/header.ejs') %>
+<section class="hero hero-compact">
+    <span class="eyebrow">অ্যাকাডেমিক কেয়ার</span>
+    <h1>সব নবম-দশম শ্রেণীর কোর্স</h1>
+    <p class="lead">গণিত, ইংরেজি এবং বিজ্ঞান (পদার্থ, রসায়ন, জীববিজ্ঞান) সহজে ও প্র্যাক্টিক্যালি শেখার জন্য আপনার পছন্দের কোর্সটি বেছে নিন।</p>
+  </section>
 
-  <section class="hero">
-    <h1>All Courses</h1>
-    <p class="lead">Browse our complete collection of AdTech and digital marketing courses</p>
+  <section class="course-toolbar">
+    <div>
+      <strong><%= courses.filter(c=>c.available).length %></strong>
+      <span>টি সক্রিয় কোর্স</span>
+    </div>
+    <div>
+      <strong>BDT</strong>
+      <span>বাংলাদেশি টাকায় মূল্য</span>
+    </div>
+    <div>
+      <strong>ভিডিও + কমিউনিটি</strong>
+      <span>শেখার পূর্ণ সাপোর্ট</span>
+    </div>
   </section>
 
   <div class="grid">
-    <% courses.filter(c=>c.available).forEach(function(c){ %>
-      <div class="card">
+    <% courses.filter(c=>c.available).forEach(function(c, index){ %>
+      <article class="course-card card">
+        <div class="course-visual">
+          <img src="<%= index % 2 === 0 ? '/images/learning-lab.svg' : '/images/campaign-board.svg' %>" alt="<%= c.title %> কোর্স">
+        </div>
+        <div class="course-meta">
+          <span>প্র্যাকটিক্যাল কোর্স</span>
+          <span><%= c.students ? c.students.length : 0 %> জন ভর্তি</span>
+        </div>
         <h3><%= c.title %></h3>
-        <p class="muted"><%= c.description || 'Learn practical skills and best practices' %></p>
-        <p style="margin:14px 0 0 0"><strong>Price:</strong> <span style="color:#0066cc;font-size:1.3rem;font-weight:800">$<%= c.price %></span></p>
-        <p style="margin:6px 0;color:#00b894;font-weight:600"><%= c.students ? c.students.length : 0 %> students enrolled</p>
-        <a href="/courses/<%= c._id %>" class="btn" style="display:inline-block;margin-top:12px">View Course</a>
-      </div>
+        <p class="muted"><%= c.description || 'বাংলা ভিডিও লেসন ও বাস্তব ক্যাম্পেইন উদাহরণসহ শিখুন।' %></p>
+        <p class="price"><%= formatBDT(c.price) %></p>
+        <a href="/courses/<%= c._id %>" class="btn">বিস্তারিত দেখুন</a>
+      </article>
     <% }) %>
   </div>
 

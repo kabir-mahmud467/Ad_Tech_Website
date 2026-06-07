@@ -1,99 +1,79 @@
 <%- include('partials/header.ejs') %>
 
-  <section class="hero" style="background:linear-gradient(135deg,#0066cc,#00d9ff);color:white;padding:80px 20px;text-align:center">
-    <h1 style="font-size:2.8rem;margin:0 0 20px;font-weight:800">Get in Touch</h1>
-    <p class="lead" style="font-size:1.2rem;margin:0;opacity:0.95">Have questions? We'd love to hear from you. Reach out anytime and we'll get back to you quickly.</p>
+  <section class="hero hero-compact">
+    <span class="eyebrow">সাপোর্ট</span>
+    <h1>যোগাযোগ করুন</h1>
+    <p class="lead">কোর্স, পেমেন্ট, প্রোমো কোড বা শেখার পরিকল্পনা নিয়ে প্রশ্ন থাকলে আমাদের লিখুন। সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দেওয়া হয়।</p>
   </section>
 
-  <div style="max-width:1200px;margin:0 auto;padding:0 20px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin:80px 0;align-items:start">
-      <div>
-        <h2 style="color:#0066cc;font-size:2rem;margin-bottom:40px">Contact Information</h2>
-        
-        <div style="margin-bottom:40px">
-          <h3 style="color:#0066cc;margin-bottom:12px">📧 Email Us</h3>
-          <p style="margin:0;color:#666">support@adtech.com</p>
-          <p style="margin:4px 0 0;font-size:0.9rem;color:#999">We typically respond within 24 hours</p>
-        </div>
-
-        <div style="margin-bottom:40px">
-          <h3 style="color:#0066cc;margin-bottom:12px">📞 Call Us</h3>
-          <p style="margin:0;color:#666">+880 1XX XXX XXXX</p>
-          <p style="margin:4px 0 0;font-size:0.9rem;color:#999">Available Mon-Fri, 9AM-6PM (Bangladesh Time)</p>
-        </div>
-
-        <div style="margin-bottom:40px">
-          <h3 style="color:#0066cc;margin-bottom:12px">📍 Office Location</h3>
-          <p style="margin:0;color:#666">Dhaka, Bangladesh</p>
-        </div>
-
-        <div style="margin-bottom:40px">
-          <h3 style="color:#0066cc;margin-bottom:12px">🔗 Follow Us</h3>
-          <div style="display:flex;gap:16px">
-            <a href="https://facebook.com/adtech" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#0066cc;color:white;border-radius:50%;text-decoration:none;font-weight:700">f</a>
-            <a href="https://linkedin.com/company/adtech" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#0066cc;color:white;border-radius:50%;text-decoration:none;font-weight:700">in</a>
-            <a href="https://twitter.com/adtech" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#0066cc;color:white;border-radius:50%;text-decoration:none;font-weight:700">𝕏</a>
-          </div>
-        </div>
-
-        <div style="background:#f0f7ff;padding:30px;border-radius:12px;border-left:4px solid #0066cc">
-          <h3 style="color:#0066cc;margin:0 0 12px">Have a quick question?</h3>
-          <p style="margin:0;color:#666;font-size:0.95rem">Check out our FAQ section or browse the course details for instant answers to common questions.</p>
-        </div>
+  <section class="contact-grid">
+    <div class="admin-section">
+      <h2>যোগাযোগ তথ্য</h2>
+      <div class="contact-item">
+        <strong>ইমেইল</strong>
+        <span>support@adtech.com</span>
+        <small>কোর্স ও অ্যাকাউন্ট সাপোর্ট</small>
       </div>
-
-      <div>
-        <div style="background:white;padding:40px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
-          <h2 style="color:#0066cc;margin:0 0 30px;font-size:1.5rem">Send us a Message</h2>
-          <form action="/contact" method="post">
-            <label style="display:block;margin-bottom:16px">
-              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Your Name *</span>
-              <input name="name" placeholder="John Doe" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem">
-            </label>
-
-            <label style="display:block;margin-bottom:16px">
-              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Email Address *</span>
-              <input name="email" type="email" placeholder="your@email.com" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem;box-sizing:border-box">
-            </label>
-
-            <label style="display:block;margin-bottom:16px">
-              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Subject *</span>
-              <input name="subject" placeholder="What is this about?" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem;box-sizing:border-box">
-            </label>
-
-            <label style="display:block;margin-bottom:24px">
-              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Message *</span>
-              <textarea name="message" placeholder="Tell us more..." required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:150px;resize:vertical;box-sizing:border-box;font-family:inherit"></textarea>
-            </label>
-
-            <button type="submit" class="btn" style="width:100%;padding:12px;font-size:1.1rem;font-weight:700">Send Message →</button>
-          </form>
-          <p style="margin-top:16px;font-size:0.9rem;color:#999;text-align:center">We'll review your message and get back to you as soon as possible.</p>
-        </div>
+      <div class="contact-item">
+        <strong>ফোন</strong>
+        <span>+880 1XX XXX XXXX</span>
+        <small>রবি-বৃহস্পতি, সকাল ৯টা-সন্ধ্যা ৬টা</small>
+      </div>
+      <div class="contact-item">
+        <strong>অফিস</strong>
+        <span>ঢাকা, বাংলাদেশ</span>
+        <small>অনলাইন সাপোর্ট অগ্রাধিকার</small>
+      </div>
+      <div class="quick-card">
+        <h3>দ্রুত প্রশ্ন?</h3>
+        <p>কোর্সে ভর্তি, বিকাশ পেমেন্ট বা সার্টিফিকেট বিষয়ে নিচের FAQ দেখে নিতে পারেন।</p>
       </div>
     </div>
 
-    <section style="margin:80px 0;padding:60px 40px;background:#f9fafb;border-radius:12px">
-      <h2 style="text-align:center;color:#0066cc;font-size:2rem;margin-bottom:50px">Frequently Asked Questions</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1000px;margin:0 auto">
-        <div>
-          <h3 style="color:#0066cc;margin-bottom:12px">How long do I have access to courses?</h3>
-          <p style="margin:0;color:#666;line-height:1.6">You have lifetime access to all purchased courses. Study at your own pace anytime, anywhere.</p>
-        </div>
-        <div>
-          <h3 style="color:#0066cc;margin-bottom:12px">Do you offer refunds?</h3>
-          <p style="margin:0;color:#666;line-height:1.6">Yes, we offer a 7-day money-back guarantee if you're not satisfied with the course.</p>
-        </div>
-        <div>
-          <h3 style="color:#0066cc;margin-bottom:12px">What are the prerequisites?</h3>
-          <p style="margin:0;color:#666;line-height:1.6">No prior experience needed! Our courses are designed for beginners and professionals alike.</p>
-        </div>
-        <div>
-          <h3 style="color:#0066cc;margin-bottom:12px">Do you provide certificates?</h3>
-          <p style="margin:0;color:#666;line-height:1.6">Yes, you'll receive a verified certificate upon successful completion of each course.</p>
-        </div>
-      </div>
-    </section>
-  </div>
+    <div class="form">
+      <h2 style="color:#0066cc;margin-top:0">বার্তা পাঠান</h2>
+      <form action="/contact" method="post">
+        <label>আপনার নাম *</label>
+        <input name="name" placeholder="আপনার নাম" required>
+
+        <label>ইমেইল ঠিকানা *</label>
+        <input name="email" type="email" placeholder="your@email.com" required>
+
+        <label>বিষয় *</label>
+        <input name="subject" placeholder="কী বিষয়ে জানতে চান?" required>
+
+        <label>বার্তা *</label>
+        <textarea name="message" placeholder="আপনার প্রশ্ন বিস্তারিত লিখুন..." required></textarea>
+
+        <button type="submit" class="btn" style="width:100%">বার্তা পাঠান</button>
+      </form>
+      <p class="muted" style="text-align:center;margin-top:16px">আপনার বার্তা রিভিউ করে দ্রুত যোগাযোগ করা হবে।</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="eyebrow">FAQ</span>
+      <h2>সাধারণ প্রশ্ন</h2>
+    </div>
+    <div class="faq-grid">
+      <article>
+        <h3>কোর্সে কতদিন অ্যাক্সেস থাকবে?</h3>
+        <p>ভর্তি অনুমোদনের পর কোর্স ম্যাটেরিয়ালে দীর্ঘমেয়াদি অ্যাক্সেস থাকবে, তাই নিজের গতিতে শিখতে পারবেন।</p>
+      </article>
+      <article>
+        <h3>পেমেন্ট কীভাবে করব?</h3>
+        <p>কোর্স পেজ থেকে বিকাশ নম্বর দেখে Send Money করুন, তারপর Transaction ID জমা দিন।</p>
+      </article>
+      <article>
+        <h3>সার্টিফিকেট পাব?</h3>
+        <p>কোর্সের প্রয়োজনীয় লেসন ও অ্যাসাইনমেন্ট শেষ করলে কমপ্লিশন সার্টিফিকেট পাবেন।</p>
+      </article>
+      <article>
+        <h3>আমি একদম নতুন, শুরু করতে পারব?</h3>
+        <p>হ্যাঁ। ফাউন্ডেশন থেকে শুরু করে ধাপে ধাপে প্র্যাকটিক্যাল ক্যাম্পেইন পর্যন্ত শেখানো হয়।</p>
+      </article>
+    </div>
+  </section>
 
 <%- include('partials/footer.ejs') %>

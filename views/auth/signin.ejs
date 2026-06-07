@@ -1,15 +1,22 @@
 <%- include('../partials/header.ejs') %>
 
-  <div class="form" style="max-width:400px;margin:40px auto">
-    <h1 style="text-align:center;color:#0066cc">Sign In</h1>
-    <form action="/auth/signin" method="post">
-      <label>Email Address</label>
-      <input name="email" type="email" placeholder="your@email.com" required>
-      <label>Password</label>
-      <input name="password" type="password" placeholder="••••••••" required>
-      <button type="submit" class="btn" style="width:100%">Sign In</button>
-      <p style="text-align:center;margin-top:16px">Don't have an account? <a href="/auth/signup" style="color:#0066cc;text-decoration:none;font-weight:600">Sign Up</a></p>
-    </form>
+  <div class="auth-shell">
+    <div class="auth-visual">
+      <img src="/images/campaign-board.svg" alt="ক্যাম্পেইন বোর্ড">
+      <h2>আপনার শেখার ড্যাশবোর্ডে ফিরুন</h2>
+      <p>কোর্স ভিডিও, পেমেন্ট স্ট্যাটাস, কমিউনিটি লিংক এবং শেখার অগ্রগতি এক জায়গায় দেখুন।</p>
+    </div>
+    <div class="form">
+      <h1 style="text-align:center;color:#0066cc">সাইন ইন</h1>
+      <form action="/auth/signin" method="post">
+        <label>ইমেইল ঠিকানা</label>
+        <input name="email" type="email" placeholder="your@email.com" required>
+        <label>পাসওয়ার্ড</label>
+        <input name="password" type="password" placeholder="পাসওয়ার্ড লিখুন" required>
+        <button type="submit" class="btn" style="width:100%">সাইন ইন</button>
+        <p style="text-align:center;margin-top:16px">অ্যাকাউন্ট নেই? <a href="/auth/signup" style="color:#0066cc;text-decoration:none;font-weight:700">রেজিস্ট্রেশন করুন</a></p>
+      </form>
+    </div>
   </div>
 
 <%- include('../partials/footer.ejs') %>

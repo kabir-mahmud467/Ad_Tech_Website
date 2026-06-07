@@ -33,7 +33,7 @@ router.post('/:id/buy', buyLimiter, ensureAuth, ensureRole('student'),
   body('transactionId').trim().isLength({min:3}),
   async (req,res)=>{
     const errors = validationResult(req);
-    if(!errors.isEmpty()){ req.flash('error','Invalid payment info'); return res.redirect('/courses/'+req.params.id); }
+    if(!errors.isEmpty()){ req.flash('error','পেমেন্ট তথ্য সঠিক নয়'); return res.redirect('/courses/'+req.params.id); }
     const {paidFromNumber, transactionId, promoCode} = req.body;
     const course = await Course.findById(req.params.id);
     
@@ -44,15 +44,15 @@ router.post('/:id/buy', buyLimiter, ensureAuth, ensureRole('student'),
     if(promoCode && promoCode.trim()) {
       promo = await Promo.findOne({code: promoCode.toUpperCase(), active: true});
       if(!promo) {
-        req.flash('error','Invalid or inactive promo code');
+        req.flash('error','প্রোমো কোডটি সঠিক নয় বা সক্রিয় নেই');
         return res.redirect('/courses/'+req.params.id);
       }
       if(promo.expiresAt && new Date(promo.expiresAt) < new Date()) {
-        req.flash('error','Promo code has expired');
+        req.flash('error','প্রোমো কোডের মেয়াদ শেষ হয়েছে');
         return res.redirect('/courses/'+req.params.id);
       }
       if(promo.usedCount >= promo.maxUses) {
-        req.flash('error','Promo code max uses reached');
+        req.flash('error','এই প্রোমো কোডের ব্যবহার সীমা শেষ');
         return res.redirect('/courses/'+req.params.id);
       }
       const discount = course.price * (promo.discount / 100);
@@ -69,7 +69,7 @@ router.post('/:id/buy', buyLimiter, ensureAuth, ensureRole('student'),
       discountedAmount: finalAmount
     });
     await payment.save();
-    req.flash('success','Payment submitted. Await admin approval.');
+    req.flash('success','পেমেন্ট তথ্য জমা হয়েছে। অ্যাডমিন অনুমোদনের জন্য অপেক্ষা করুন।');
     res.redirect('/courses/'+req.params.id);
   }
 );

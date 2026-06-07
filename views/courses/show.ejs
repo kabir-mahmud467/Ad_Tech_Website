@@ -1,22 +1,52 @@
 <%- include('../partials/header.ejs') %>
 
-  <div class="admin-section" style="background:linear-gradient(135deg, #e6f0ff 0%, rgba(0,217,255,0.1) 100%);border:none">
-    <h1 style="color:#0066cc;margin:0 0 12px 0"><%= course.title %></h1>
-    <p class="muted" style="font-size:1.05rem;margin:0">by <strong><%= course.teacher ? course.teacher.name : 'Instructor' %></strong></p>
-  </div>
+  <section class="course-detail-hero">
+    <div>
+      <span class="eyebrow">কোর্স বিস্তারিত</span>
+      <h1><%= course.title %></h1>
+      <p class="lead">ইন্সট্রাক্টর: <strong><%= course.teacher ? course.teacher.name : 'AdTech ইন্সট্রাক্টর' %></strong></p>
+      <div class="hero-actions">
+        <% if(currentUser && currentUser.role==='student'){ %>
+          <a href="/courses/<%= course._id %>/confirm" class="btn">এখনই ভর্তি হন</a>
+        <% } %>
+        <a href="/courses" class="btn btn-secondary">সব কোর্সে ফিরুন</a>
+      </div>
+    </div>
+    <img src="/images/learning-lab.svg" alt="<%= course.title %> শেখার ভিজ্যুয়াল">
+  </section>
 
-  <div style="margin:30px 0">
-    <h2 style="color:#0066cc">About This Course</h2>
-    <p><%= course.description %></p>
-    <p style="font-size:1.2rem;margin:20px 0"><strong>Price:</strong> <span style="color:#0066cc;font-size:1.4rem;font-weight:800">$<%= course.price %></span></p>
-    <p><strong>Students Enrolled:</strong> <span style="color:#00b894;font-weight:700"><%= course.students ? course.students.length : 0 %></span></p>
-  </div>
+  <section class="detail-grid">
+    <div class="admin-section">
+      <h2>কোর্সে যা শিখবেন</h2>
+      <p><%= course.description || 'ডিজিটাল বিজ্ঞাপন প্ল্যাটফর্ম, ক্যাম্পেইন সেটআপ, অপ্টিমাইজেশন এবং রিপোর্টিংয়ের বাস্তব কৌশল শিখবেন।' %></p>
+      <div class="check-list">
+        <span>ভিডিও লেসন ও স্ক্রিন-শেয়ার ডেমো</span>
+        <span>প্র্যাকটিক্যাল অ্যাসাইনমেন্ট</span>
+        <span>কমিউনিটি ও ইন্সট্রাক্টর সাপোর্ট</span>
+      </div>
+    </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:30px 0">
-    <% if(currentUser && currentUser.role==='student'){ %>
-      <a href="/courses/<%= course._id %>/confirm" class="btn" style="text-align:center;padding:16px">Enroll in Course</a>
-    <% } %>
-    <a href="/courses" class="btn btn-secondary" style="text-align:center;padding:16px">Back to Courses</a>
-  </div>
+    <aside class="pricing-panel">
+      <p class="muted">কোর্স মূল্য</p>
+      <p class="price"><%= formatBDT(course.price) %></p>
+      <p><strong>ভর্তি শিক্ষার্থী:</strong> <span style="color:#00b894;font-weight:800"><%= course.students ? course.students.length : 0 %></span></p>
+      <% if(currentUser && currentUser.role==='student'){ %>
+        <a href="/courses/<%= course._id %>/confirm" class="btn">পেমেন্ট করুন</a>
+      <% } else if(!currentUser) { %>
+        <a href="/auth/signin" class="btn">ভর্তির জন্য সাইন ইন</a>
+      <% } %>
+    </aside>
+  </section>
+
+  <section class="media-band">
+    <div>
+      <span class="eyebrow">কোর্স মিডিয়া</span>
+      <h2>ভিডিও, রিসোর্স ও লাইভ সাপোর্ট</h2>
+      <p>ভর্তি হলে কোর্স ভিডিও, ফেসবুক গ্রুপ, নোট এবং আপডেটেড টেমপ্লেটে অ্যাক্সেস পাবেন।</p>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="<%= course.title %> ভিডিও প্রিভিউ" allowfullscreen></iframe>
+    </div>
+  </section>
 
 <%- include('../partials/footer.ejs') %>

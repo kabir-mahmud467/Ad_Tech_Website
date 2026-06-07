@@ -1,4 +1,5 @@
 node_modules
+csp-reports.log
 .env
 dist
 coverage
