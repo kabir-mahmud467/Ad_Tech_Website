@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= (typeof title !== 'undefined' && title) ? title : 'AdTech Courses' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-container">
+    <a href="/" class="brand">AdTech</a>
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-menu" id="navMenu">
+      <a href="/">Home</a>
+      <a href="/courses">Courses</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin" style="color: #ff6b6b; font-weight: 700;">Admin</a>
+        <% } %>
+        <% if (user.role === 'teacher') { %>
+          <a href="/teacher/courses" style="color: #00d9ff; font-weight: 700;">My Courses</a>
+        <% } %>
+        <% if (user.role === 'student') { %>
+          <a href="/student/dashboard" style="color: #00b894; font-weight: 700;">📚 Dashboard</a>
+        <% } %>
+        <span class="muted"><%= user.name %> (ID: <%= user.userId || user._id %>)</span>
+        <a href="/auth/signout">Sign Out</a>
+      <% } else { %>
+        <a href="/auth/signin">Sign In</a>
+        <a href="/auth/signup">Sign Up</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+    <div class="flash flash-success">
+      <strong>✓ Success:</strong> <%= success.join(', ') %>
+    </div>
+  <% } %>
+  <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+    <div class="flash flash-error">
+      <strong>⚠ Error:</strong> <%= error.join(', ') %>
+    </div>
+  <% } %>
+<script>
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+hamburger.addEventListener('click', () => navMenu.classList.toggle('active'));
+</script>

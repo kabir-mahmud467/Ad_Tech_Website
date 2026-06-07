@@ -1,0 +1,20 @@
+<%- include('../partials/header.ejs') %>
+
+  <h1 style="color:#0066cc">CSP Violation Details</h1>
+  
+  <div class="admin-section">
+    <h3>Report Information</h3>
+    <p><strong>Recorded at:</strong> <%= new Date(report.createdAt).toLocaleString() %></p>
+    <p><strong>Source IP:</strong> <code style="background:#f0f0f0;padding:4px;border-radius:4px"><%= report.ip %></code></p>
+    <p><strong>User Agent:</strong></p>
+    <p class="muted" style="font-size:0.9rem"><%= report.userAgent %></p>
+  </div>
+
+  <div class="admin-section" style="margin-top:20px">
+    <h3>Violation Details</h3>
+    <pre style="white-space:pre-wrap;background:#f7f7f7;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.9rem"><%= JSON.stringify(report.body, null, 2) %></pre>
+  </div>
+
+  <p style="margin-top:20px"><a href="/admin/csp-reports" class="btn">← Back to Reports</a></p>
+
+<%- include('../partials/footer.ejs') %>

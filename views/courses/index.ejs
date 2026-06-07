@@ -1,0 +1,20 @@
+<%- include('../partials/header.ejs') %>
+
+  <section class="hero">
+    <h1>All Courses</h1>
+    <p class="lead">Browse our complete collection of AdTech and digital marketing courses</p>
+  </section>
+
+  <div class="grid">
+    <% courses.filter(c=>c.available).forEach(function(c){ %>
+      <div class="card">
+        <h3><%= c.title %></h3>
+        <p class="muted"><%= c.description || 'Learn practical skills and best practices' %></p>
+        <p style="margin:14px 0 0 0"><strong>Price:</strong> <span style="color:#0066cc;font-size:1.3rem;font-weight:800">$<%= c.price %></span></p>
+        <p style="margin:6px 0;color:#00b894;font-weight:600"><%= c.students ? c.students.length : 0 %> students enrolled</p>
+        <a href="/courses/<%= c._id %>" class="btn" style="display:inline-block;margin-top:12px">View Course</a>
+      </div>
+    <% }) %>
+  </div>
+
+<%- include('../partials/footer.ejs') %>

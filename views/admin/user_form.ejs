@@ -1,0 +1,37 @@
+<%- include('../partials/header.ejs') %>
+
+  <div class="form" style="max-width:600px;margin:40px auto">
+    <h1 style="text-align:center;color:#0066cc">Edit User</h1>
+    
+    <form method="post" action="/admin/users/<%= user._id %>">
+      <label>Full Name</label>
+      <input name="name" value="<%= user.name %>" required>
+      
+      <label>Email</label>
+      <input name="email" type="email" value="<%= user.email %>" required>
+      
+      <label>Phone</label>
+      <input name="phone" value="<%= user.phone || '' %>" placeholder="Optional">
+      
+      <label>Address</label>
+      <textarea name="address" placeholder="Optional"><%= user.address || '' %></textarea>
+      
+      <label>Role</label>
+      <select name="role" required>
+        <option value="student" <%= user.role==='student'?'selected':'' %>>Student</option>
+        <option value="teacher" <%= user.role==='teacher'?'selected':'' %>>Teacher</option>
+        <option value="admin" <%= user.role==='admin'?'selected':'' %>>Admin</option>
+      </select>
+      
+      <label>
+        <input type="checkbox" name="approved" value="true" <%= user.approved?'checked':'' %> />
+        Approved / Active
+      </label>
+      
+      <button type="submit" class="btn" style="width:100%">Save Changes</button>
+    </form>
+    
+    <p style="text-align:center;margin-top:20px"><a href="/admin/users" class="muted">← Back to users</a></p>
+  </div>
+
+<%- include('../partials/footer.ejs') %>

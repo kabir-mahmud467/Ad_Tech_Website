@@ -1,0 +1,30 @@
+<%- include('../partials/header.ejs') %>
+
+  <h1 style="color:#0066cc">Your Courses</h1>
+  <p><a href="/teacher/courses/new" class="btn">+ Create New Course</a></p>
+  
+  <% if (courses.length === 0) { %>
+    <div class="admin-section" style="text-align:center">
+      <p class="muted">You haven't created any courses yet.</p>
+      <a href="/teacher/courses/new" class="btn">Create Your First Course</a>
+    </div>
+  <% } else { %>
+    <div class="grid">
+      <% courses.forEach(function(c){ %>
+        <div class="card">
+          <h3><%= c.title %></h3>
+          <p class="muted"><%= c.description || 'No description' %></p>
+          <p><strong>Price:</strong> $<%= c.price %></p>
+          <p style="color:#00b894;font-weight:600"><%= c.students ? c.students.length : 0 %> students</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a href="/teacher/courses/<%= c._id %>/edit" class="btn small">Edit</a>
+            <form method="post" action="/teacher/courses/<%= c._id %>?_method=DELETE" style="display:inline">
+              <button class="btn small" style="background:#ff6b6b">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+<%- include('../partials/footer.ejs') %>

@@ -1,0 +1,46 @@
+<%- include('../partials/header.ejs') %>
+
+  <h1 style="color:#0066cc">🎟️ Promo Code Management</h1>
+  <p><a href="/admin/promos/new" class="btn">+ Create New Promo</a></p>
+
+  <% if (promos.length === 0) { %>
+    <div class="admin-section" style="text-align:center">
+      <p class="muted">No promo codes yet. Create one to offer discounts to students.</p>
+    </div>
+  <% } else { %>
+    <div style="overflow-x:auto;margin:20px 0">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Discount</th>
+            <th>Max Uses</th>
+            <th>Used</th>
+            <th>Status</th>
+            <th>Expires</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% promos.forEach(function(p){ %>
+            <tr>
+              <td><strong><%= p.code %></strong></td>
+              <td><span style="color:#0066cc;font-weight:700"><%= p.discount %>%</span></td>
+              <td><%= p.maxUses === -1 ? '∞' : p.maxUses %></td>
+              <td><%= p.usedCount %></td>
+              <td><span style="color:<%= p.active?'#00b894':'#ff6b6b' %>;font-weight:600"><%= p.active?'Active':'Inactive' %></span></td>
+              <td><span class="muted"><%= p.expiresAt ? new Date(p.expiresAt).toLocaleDateString() : 'Never' %></span></td>
+              <td>
+                <a href="/admin/promos/<%= p._id %>/edit" class="btn small">Edit</a>
+                <form method="post" action="/admin/promos/<%= p._id %>/delete" style="display:inline" onsubmit="return confirm('Delete this promo?')">
+                  <button class="btn small" style="background:#ff6b6b">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+<%- include('../partials/footer.ejs') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/header.ejs') %>
+
+  <div class="form" style="max-width:500px;margin:40px auto">
+    <h1 style="text-align:center;color:#0066cc">Add New Teacher</h1>
+    
+    <form method="post" action="/admin/teachers">
+      <label>Teacher Name</label>
+      <input name="name" placeholder="e.g., John Smith" required>
+      
+      <label>Email Address</label>
+      <input name="email" type="email" placeholder="teacher@example.com" required>
+      
+      <label>Default Password (Optional)</label>
+      <input name="password" type="text" placeholder="Leave empty for: Teacher@123" value="">
+      
+      <button type="submit" class="btn" style="width:100%">Add Teacher</button>
+    </form>
+    
+    <p style="text-align:center;margin-top:20px"><a href="/admin/users" class="muted">← Back to users</a></p>
+  </div>
+
+<%- include('../partials/footer.ejs') %>

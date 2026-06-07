@@ -1,0 +1,99 @@
+<%- include('partials/header.ejs') %>
+
+  <section class="hero" style="background:linear-gradient(135deg,#0066cc,#00d9ff);color:white;padding:80px 20px;text-align:center">
+    <h1 style="font-size:2.8rem;margin:0 0 20px;font-weight:800">Get in Touch</h1>
+    <p class="lead" style="font-size:1.2rem;margin:0;opacity:0.95">Have questions? We'd love to hear from you. Reach out anytime and we'll get back to you quickly.</p>
+  </section>
+
+  <div style="max-width:1200px;margin:0 auto;padding:0 20px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin:80px 0;align-items:start">
+      <div>
+        <h2 style="color:#0066cc;font-size:2rem;margin-bottom:40px">Contact Information</h2>
+        
+        <div style="margin-bottom:40px">
+          <h3 style="color:#0066cc;margin-bottom:12px">📧 Email Us</h3>
+          <p style="margin:0;color:#666">support@adtech.com</p>
+          <p style="margin:4px 0 0;font-size:0.9rem;color:#999">We typically respond within 24 hours</p>
+        </div>
+
+        <div style="margin-bottom:40px">
+          <h3 style="color:#0066cc;margin-bottom:12px">📞 Call Us</h3>
+          <p style="margin:0;color:#666">+880 1XX XXX XXXX</p>
+          <p style="margin:4px 0 0;font-size:0.9rem;color:#999">Available Mon-Fri, 9AM-6PM (Bangladesh Time)</p>
+        </div>
+
+        <div style="margin-bottom:40px">
+          <h3 style="color:#0066cc;margin-bottom:12px">📍 Office Location</h3>
+          <p style="margin:0;color:#666">Dhaka, Bangladesh</p>
+        </div>
+
+        <div style="margin-bottom:40px">
+          <h3 style="color:#0066cc;margin-bottom:12px">🔗 Follow Us</h3>
+          <div style="display:flex;gap:16px">
+            <a href="https://facebook.com/adtech" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#0066cc;color:white;border-radius:50%;text-decoration:none;font-weight:700">f</a>
+            <a href="https://linkedin.com/company/adtech" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#0066cc;color:white;border-radius:50%;text-decoration:none;font-weight:700">in</a>
+            <a href="https://twitter.com/adtech" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#0066cc;color:white;border-radius:50%;text-decoration:none;font-weight:700">𝕏</a>
+          </div>
+        </div>
+
+        <div style="background:#f0f7ff;padding:30px;border-radius:12px;border-left:4px solid #0066cc">
+          <h3 style="color:#0066cc;margin:0 0 12px">Have a quick question?</h3>
+          <p style="margin:0;color:#666;font-size:0.95rem">Check out our FAQ section or browse the course details for instant answers to common questions.</p>
+        </div>
+      </div>
+
+      <div>
+        <div style="background:white;padding:40px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
+          <h2 style="color:#0066cc;margin:0 0 30px;font-size:1.5rem">Send us a Message</h2>
+          <form action="/contact" method="post">
+            <label style="display:block;margin-bottom:16px">
+              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Your Name *</span>
+              <input name="name" placeholder="John Doe" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem">
+            </label>
+
+            <label style="display:block;margin-bottom:16px">
+              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Email Address *</span>
+              <input name="email" type="email" placeholder="your@email.com" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem;box-sizing:border-box">
+            </label>
+
+            <label style="display:block;margin-bottom:16px">
+              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Subject *</span>
+              <input name="subject" placeholder="What is this about?" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem;box-sizing:border-box">
+            </label>
+
+            <label style="display:block;margin-bottom:24px">
+              <span style="display:block;margin-bottom:6px;color:#0066cc;font-weight:600">Message *</span>
+              <textarea name="message" placeholder="Tell us more..." required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:150px;resize:vertical;box-sizing:border-box;font-family:inherit"></textarea>
+            </label>
+
+            <button type="submit" class="btn" style="width:100%;padding:12px;font-size:1.1rem;font-weight:700">Send Message →</button>
+          </form>
+          <p style="margin-top:16px;font-size:0.9rem;color:#999;text-align:center">We'll review your message and get back to you as soon as possible.</p>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin:80px 0;padding:60px 40px;background:#f9fafb;border-radius:12px">
+      <h2 style="text-align:center;color:#0066cc;font-size:2rem;margin-bottom:50px">Frequently Asked Questions</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1000px;margin:0 auto">
+        <div>
+          <h3 style="color:#0066cc;margin-bottom:12px">How long do I have access to courses?</h3>
+          <p style="margin:0;color:#666;line-height:1.6">You have lifetime access to all purchased courses. Study at your own pace anytime, anywhere.</p>
+        </div>
+        <div>
+          <h3 style="color:#0066cc;margin-bottom:12px">Do you offer refunds?</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Yes, we offer a 7-day money-back guarantee if you're not satisfied with the course.</p>
+        </div>
+        <div>
+          <h3 style="color:#0066cc;margin-bottom:12px">What are the prerequisites?</h3>
+          <p style="margin:0;color:#666;line-height:1.6">No prior experience needed! Our courses are designed for beginners and professionals alike.</p>
+        </div>
+        <div>
+          <h3 style="color:#0066cc;margin-bottom:12px">Do you provide certificates?</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Yes, you'll receive a verified certificate upon successful completion of each course.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<%- include('partials/footer.ejs') %>

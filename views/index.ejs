@@ -1,0 +1,103 @@
+<%- include('partials/header.ejs') %>
+
+  <section class="hero" style="background:linear-gradient(135deg,#0066cc,#00d9ff);color:white;padding:80px 20px;text-align:center">
+    <h1 style="font-size:3rem;margin:0 0 20px;font-weight:800">Learn AdTech — Courses for Modern Marketers</h1>
+    <p class="lead" style="font-size:1.3rem;margin:0 0 30px;opacity:0.95">Master digital advertising, Google Ads, Facebook Marketing, and modern marketing automation. Join thousands of successful marketing professionals.</p>
+    <p style="margin:0"><a class="btn" href="/courses" style="padding:14px 32px;font-size:1.1rem;font-weight:700">Browse All Courses →</a></p>
+  </section>
+
+  <div class="container" style="max-width:1200px">
+    <section class="demo-video" style="margin:60px 0">
+      <h2 style="text-align:center;color:#0066cc;margin-bottom:30px">See What You'll Learn</h2>
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="AdTech Course Introduction" allowfullscreen style="width:100%;height:500px;border-radius:12px"></iframe>
+    </section>
+
+    <section style="margin:80px 0">
+      <h2 style="text-align:center;color:#0066cc;font-size:2.5rem;margin-bottom:50px">📚 Featured Courses</h2>
+      <% if (demos && demos.length > 0) { %>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+          <% demos.forEach(function(d){ %>
+            <div class="card" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s">
+              <div style="background:linear-gradient(135deg,#0066cc,#00d9ff);height:140px;display:flex;align-items:center;justify-content:center;color:white">
+                <span style="font-size:3rem">📊</span>
+              </div>
+              <div style="padding:24px">
+                <h3 style="color:#0066cc;margin:0 0 12px;font-size:1.3rem"><%= d.title %></h3>
+                <p class="muted" style="margin:0 0 16px;font-size:0.95rem"><%= d.description || 'Learn practical skills and best practices from industry experts' %></p>
+                <p style="margin:16px 0;border-top:1px solid #eee;padding-top:12px"><strong style="color:#0066cc;font-size:1.2rem">$<%= d.price || '29.99' %></strong></p>
+                <a href="/courses/<%= d._id %>" class="btn" style="display:block;text-align:center;margin-top:16px;width:100%">Enroll Now →</a>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p style="text-align:center;color:#666">No courses available yet. Check back soon!</p>
+      <% } %>
+    </section>
+
+    <section style="margin:80px 0;background:#f9fafb;padding:60px 40px;border-radius:12px">
+      <h2 style="text-align:center;color:#0066cc;font-size:2.5rem;margin:0 0 50px">🌟 Why Choose AdTech?</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px">
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">📹</div>
+          <h3 style="color:#0066cc;margin:0 0 12px">Professional Video Content</h3>
+          <p style="margin:0;color:#666;line-height:1.6">High-quality recorded lessons from industry-leading experts with real-world examples and practical demonstrations.</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">👨‍🏫</div>
+          <h3 style="color:#0066cc;margin:0 0 12px">Expert Instructor Support</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Direct access to qualified instructors through our private Facebook groups for real-time questions and personalized guidance.</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">🏆</div>
+          <h3 style="color:#0066cc;margin:0 0 12px">Recognized Certificates</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Earn industry-recognized certificates upon completion that boost your resume and professional credibility.</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">💰</div>
+          <h3 style="color:#0066cc;margin:0 0 12px">Affordable Pricing</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Access world-class training at fraction of traditional education costs. Use our promo codes for additional discounts.</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">🎯</div>
+          <h3 style="color:#0066cc;margin:0 0 12px">Practical Skills</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Learn hands-on strategies and techniques you can implement immediately in your marketing campaigns.</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">⏰</div>
+          <h3 style="color:#0066cc;margin:0 0 12px">Learn at Your Pace</h3>
+          <p style="margin:0;color:#666;line-height:1.6">Lifetime access to course materials. Study anytime, anywhere, at your own pace with flexible scheduling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin:80px 0;padding:60px 40px;background:linear-gradient(135deg,#0066cc,#00d9ff);border-radius:12px;color:white;text-align:center">
+      <h2 style="font-size:2.2rem;margin:0 0 20px;font-weight:800">Ready to Advance Your Marketing Career?</h2>
+      <p style="font-size:1.1rem;margin:0 0 30px;opacity:0.95">Join our community of successful marketing professionals and transform your skills today.</p>
+      <a href="/courses" class="btn" style="background:white;color:#0066cc;font-weight:700;padding:14px 32px">Start Learning Now →</a>
+    </section>
+
+    <section style="margin:80px 0">
+      <h2 style="text-align:center;color:#0066cc;font-size:2rem;margin-bottom:50px">📊 By The Numbers</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:center">
+        <div style="padding:30px;background:#f0f7ff;border-radius:12px">
+          <div style="font-size:2.5rem;font-weight:800;color:#0066cc">1000+</div>
+          <p style="margin:12px 0 0;color:#666">Students Enrolled</p>
+        </div>
+        <div style="padding:30px;background:#f0f7ff;border-radius:12px">
+          <div style="font-size:2.5rem;font-weight:800;color:#00d9ff">50+</div>
+          <p style="margin:12px 0 0;color:#666">Expert Courses</p>
+        </div>
+        <div style="padding:30px;background:#f0f7ff;border-radius:12px">
+          <div style="font-size:2.5rem;font-weight:800;color:#0066cc">95%</div>
+          <p style="margin:12px 0 0;color:#666">Student Satisfaction</p>
+        </div>
+        <div style="padding:30px;background:#f0f7ff;border-radius:12px">
+          <div style="font-size:2.5rem;font-weight:800;color:#00d9ff">24/7</div>
+          <p style="margin:12px 0 0;color:#666">Support Available</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<%- include('partials/footer.ejs') %>

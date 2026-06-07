@@ -1,0 +1,47 @@
+<%- include('../partials/header.ejs') %>
+
+  <div class="form" style="max-width:500px;margin:40px auto">
+    <h1 style="text-align:center;color:#0066cc">Complete Your Payment</h1>
+    <p style="text-align:center;font-size:1.1rem;margin:20px 0">Course: <strong><%= course.title %></strong></p>
+    <p style="text-align:center;font-size:1.3rem;margin:20px 0">Price: <strong style="color:#0066cc">$<%= course.price %></strong></p>
+    
+    <div class="admin-section" style="background:#fff1f2;border-left:4px solid #ff6b6b;margin:20px 0">
+      <h2 style="color:#ff6b6b;margin-top:0">Payment Instructions</h2>
+      <ol style="color:#1a1a1a">
+        <li>Send payment via BKASH to: <span class="bkash"><%= bkashNumber %></span></li>
+        <li>Keep your <strong>Transaction ID</strong></li>
+        <li>Note the phone number you sent from</li>
+        <li>Return here and fill in the details below</li>
+      </ol>
+    </div>
+
+    <form action="/courses/<%= course._id %>/buy" method="post" onchange="updateAmount()">
+      <label>Your BKASH Phone Number (Sent From)</label>
+      <input name="paidFromNumber" placeholder="01XXXXXXXXX" required>
+      <label>Transaction ID (from BKASH)</label>
+      <input name="transactionId" placeholder="e.g., 123456789" required>
+      <label>Promo Code (Optional)</label>
+      <input id="promoInput" name="promoCode" placeholder="e.g., SUMMER50" style="text-transform:uppercase">
+      
+      <div style="background:#e8f5e9;padding:12px;border-radius:8px;margin:16px 0;text-align:center">
+        <p style="margin:0;font-size:0.9rem;color:#666">Final Amount:</p>
+        <p style="margin:4px 0 0 0;font-size:1.3rem;font-weight:700;color:#0066cc">$<span id="finalAmount"><%= course.price %></span></p>
+      </div>
+      
+      <label>
+        <input type="checkbox" name="confirm" required>
+        I have sent the payment via BKASH
+      </label>
+      <button type="submit" class="btn" style="width:100%">Submit Payment Details</button>
+    </form>
+    <p style="text-align:center;margin-top:20px"><a href="/courses/<%= course._id %>" class="muted">Go back to course</a></p>
+  </div>
+  
+  <script>
+    const originalPrice = <%= course.price %>;
+    function updateAmount() {
+      document.getElementById('finalAmount').innerText = originalPrice;
+    }
+  </script>
+
+<%- include('../partials/footer.ejs') %>

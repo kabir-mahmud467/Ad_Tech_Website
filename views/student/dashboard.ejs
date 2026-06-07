@@ -1,0 +1,97 @@
+<%- include('../partials/header.ejs') %>
+
+  <h1 style="color:#0066cc;margin-bottom:10px">📚 My Learning Dashboard</h1>
+  <p style="margin-bottom:20px"><a href="/student/profile" class="btn small">✏️ Edit Profile</a></p>
+
+  <% if (student.userId) { %>
+    <div class="admin-section" style="background:linear-gradient(135deg,#0066cc,#00d9ff);color:white;padding:20px;border-radius:12px;margin-bottom:30px">
+      <p style="margin:0;font-size:0.9rem;opacity:0.9">Your Student ID</p>
+      <p style="margin:8px 0 0 0;font-size:2rem;font-weight:800">
+        <% if (student.userId) { %>
+          <%= student.userId %>
+        <% } else { %>
+          Not yet assigned
+        <% } %>
+      </p>
+      <p style="margin:8px 0 0 0;font-size:0.85rem;opacity:0.9">Use this ID for all course-related matters</p>
+    </div>
+  <% } %>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:30px">
+    <div class="admin-section" style="border-left:4px solid #00b894;text-align:center">
+      <div style="font-size:2rem;font-weight:800;color:#00b894"><%= enrolledCourses.length %></div>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">Courses Enrolled</p>
+    </div>
+    <div class="admin-section" style="border-left:4px solid #0066cc;text-align:center">
+      <div style="font-size:2rem;font-weight:800;color:#0066cc"><%= payments.filter(p=>p.approved).length %></div>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">Approved Payments</p>
+    </div>
+    <div class="admin-section" style="border-left:4px solid #ffc107;text-align:center">
+      <div style="font-size:2rem;font-weight:800;color:#ffc107"><%= payments.filter(p=>!p.approved).length %></div>
+      <p style="margin:4px 0 0 0;font-size:0.9rem">Pending Payments</p>
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <h2>✅ My Enrolled Courses</h2>
+    <% if (enrolledCourses.length === 0) { %>
+      <p class="muted">No courses enrolled yet. <a href="/courses">Browse courses →</a></p>
+    <% } else { %>
+      <div style="display:grid;gap:16px">
+        <% enrolledCourses.forEach(function(c){ %>
+          <div style="background:#f9f9f9;padding:16px;border-radius:8px;border-left:4px solid #00b894">
+            <h3 style="margin:0 0 8px 0;color:#0066cc"><%= c.title %></h3>
+            <p style="margin:0 0 8px 0;font-size:0.9rem;color:#666">
+              <strong>Teacher:</strong> <%= c.teacher.name %>
+            </p>
+            <% if (c.facebookGroup) { %>
+              <a href="<%= c.facebookGroup %>" class="btn small" style="margin-top:8px" target="_blank">🔗 Join Facebook Group</a>
+            <% } %>
+            <% if (c.videoUrl) { %>
+              <a href="<%= c.videoUrl %>" class="btn small" style="margin-top:8px;margin-left:8px" target="_blank">▶️ Watch Videos</a>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="admin-section" style="margin-top:30px">
+    <h2>💳 Payment History</h2>
+    <% if (payments.length === 0) { %>
+      <p class="muted">No payments yet. <a href="/courses">Start learning →</a></p>
+    <% } else { %>
+      <div style="overflow-x:auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Original Price</th>
+              <th>Promo Used</th>
+              <th>Final Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% payments.forEach(function(p){ %>
+              <tr>
+                <td><strong><%= p.course ? p.course.title : 'N/A' %></strong></td>
+                <td>$<%= p.amount %></td>
+                <td><span style="color:<%= p.promo?'#7c3aed':'#999' %>";>
+                  <%= p.promo ? p.promo.code : '-' %>
+                </span></td>
+                <td>$<%= p.discountedAmount || p.amount %></td>
+                <td><span style="color:<%= p.approved?'#00b894':'#ffc107' %>;font-weight:600">
+                  <%= p.approved ? '✓ Approved' : '⏳ Pending' %>
+                </span></td>
+                <td><span class="muted"><%= new Date(p.createdAt).toLocaleDateString() %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+
+<%- include('../partials/footer.ejs') %>

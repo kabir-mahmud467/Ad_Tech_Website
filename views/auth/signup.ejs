@@ -1,0 +1,17 @@
+<%- include('../partials/header.ejs') %>
+
+  <div class="form" style="max-width:400px;margin:40px auto">
+    <h1 style="text-align:center;color:#0066cc">Create Student Account</h1>
+    <form action="/auth/signup" method="post">
+      <label>Full Name</label>
+      <input name="name" placeholder="John Doe" required>
+      <label>Email Address</label>
+      <input name="email" type="email" placeholder="your@email.com" required>
+      <label>Password</label>
+      <input name="password" type="password" placeholder="••••••••" required>
+      <button type="submit" class="btn" style="width:100%">Create Account</button>
+      <p style="text-align:center;margin-top:16px">Already have an account? <a href="/auth/signin" style="color:#0066cc;text-decoration:none;font-weight:600">Sign In</a></p>
+    </form>
+  </div>
+
+<%- include('../partials/footer.ejs') %>

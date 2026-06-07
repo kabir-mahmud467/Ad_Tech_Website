@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AdTech</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand">AdTech</a>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/courses">Courses</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <% if(!currentUser){ %>
+            <a href="/auth/signin">Sign In</a>
+            <a href="/auth/signup">Sign Up</a>
+          <% } else { %>
+            <span>Hi <%= currentUser.name %></span>
+            <% if(currentUser.role==='admin'){ %>
+              <a href="/admin">Admin</a>
+            <% } %>
+            <a href="/auth/signout">Sign Out</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <% if(success && success.length){ %>
+        <div class="flash success"><%= success %></div>
+      <% } %>
+      <% if(error && error.length){ %>
+        <div class="flash error"><%= error %></div>
+      <% } %>
+      <%- body %>
+    </main>
+    <footer class="site-footer">&copy; <%= new Date().getFullYear() %> AdTech</footer>
+  </body>
+</html>
